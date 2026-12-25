@@ -110,7 +110,7 @@ int StringToInt(string value) {
 
   try {
     converter >> ivalue;
-  } catch(ios_base::failure f) {
+  } catch(const ios_base::failure& f) {
   }
 
   return ivalue;
@@ -133,7 +133,7 @@ double StringToDouble(string value) {
 
   try {
     converter >> ivalue;
-  } catch(ios_base::failure f) {
+  } catch(const ios_base::failure& f) {
   }
 
   return ivalue;

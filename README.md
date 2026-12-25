@@ -1,17 +1,17 @@
 <h2>Completed-Work Personal Repository</h2>
 
-Repositroy for all work done in class inc.
+Repository for all work done in class inc.
 Labs, Assignments, and tools excluding examples
 
-<h3>Completed work as of 11/1</h3>
+<h3>Completed work as of 2/12</h3>
 
 | Lab    | Is done? | Assignment   | Is done? |
 | :----- | :------: | :----------  | :-------:|
 | Lab 1  |     Y    | Assignment 1 |     Y    |
 | Lab 2  |     Y    | Assignment 2 |     Y    |
-| Lab 3  |     Y    | Assignment 3 |     N    |
-| Lab 4  |     Y    | Assignment 4 |     N    |
-| Lab 5  |     Y    |
+| Lab 3  |     Y    | Assignment 3 |     Y    |
+| Lab 4  |     Y    | Assignment 4 |     Y    |
+| Lab 5  |     Y    | Assignment 5 |     Y    |
 | Lab 6  |     Y    |
 | Lab 7  |     Y    |
 | Lab 8  |     Y    |
@@ -32,3 +32,5 @@ Labs, Assignments, and tools excluding examples
 | Lab 23 |     Y    |
 | Lab 24 |     Y    |
 | Lab 25 |     Y    |
+| Lab 26 |     Y    |
+| Lab 27 |     Y    |

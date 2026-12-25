@@ -151,23 +151,23 @@ unsigned int ShoppingList::item_count() const {
 
 bool ShoppingList::AddItem(string item) {
   bool can_add = false;
-    if (item_count_ == max_items_) {
-      return can_add;
-    } else {
-      items_[item_count_] = item;
-      item_count_++;
-      can_add = true;
-    }
+  if (item_count_ == max_items_) {
+    return can_add;
+  } else {
+    items_[item_count_] = item;
+    item_count_++;
+    can_add = true;
+  }
   return can_add;
 }
 
 string ShoppingList::GetItem(unsigned int index) const {
-  assert(index > 0 && index < max_items_ && item_count_ > 0);
+  assert(index < max_items_ && item_count_ > 0);
   return items_[index];
 }
 
 string& ShoppingList::GetItem(unsigned int index) {
-  assert(index > 0 && index < max_items_ && item_count_ > 0);
+  assert(index < max_items_ && item_count_ > 0);
   return items_[index];
 }
 

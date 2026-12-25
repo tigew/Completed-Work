@@ -92,6 +92,9 @@ void DLList::PopFront() {
       cerr << "List Empty";
       head_ = NULL;
       tail_ = NULL;
+    } else if (size_ == 1) {
+      head_->SetNext(head_);
+      head_->SetPrevious(head_);
     }
   }
 }
@@ -107,6 +110,10 @@ void DLList::PopBack() {
     delete tail_;
     tail_ = node;
     size_--;
+    if (size_ == 1) {
+      tail_->SetPrevious(tail_);
+      tail_->SetNext(tail_);
+    }
   } else if (tail_ == head_) {
     delete tail_;
     head_ = tail_ = NULL;
@@ -131,6 +138,7 @@ void DLList::RemoveFirst(int remove) {
         } else {
           iter->GetPrevious()->SetNext(iter->GetNext());
           iter->GetNext()->SetPrevious(iter->GetPrevious());
+          delete iter;
           size_--;
           break;
         }
@@ -148,17 +156,30 @@ void DLList::RemoveFirst(int remove) {
 
 void DLList::RemoveAll(int remove) {
   bool found_number = false;
-  unsigned int loop_til = size_;
   if (head_ != NULL) {
+    unsigned int loop_til = size_;
     DLNode* iter = head_;
     for (unsigned int i = 0; i < loop_til; i++) {
+      DLNode* next = iter->GetNext();
       if (iter->GetContents() == remove) {
         found_number = true;
-          iter->GetPrevious()->SetNext(iter->GetNext());
-          iter->GetNext()->SetPrevious(iter->GetPrevious());
-          size_--;
+        iter->GetPrevious()->SetNext(iter->GetNext());
+        iter->GetNext()->SetPrevious(iter->GetPrevious());
+        if (iter == head_) {
+          head_ = iter->GetNext();
+        }
+        if (iter == tail_) {
+          tail_ = iter->GetPrevious();
+        }
+        delete iter;
+        size_--;
+        if (size_ == 0) {
+          head_ = NULL;
+          tail_ = NULL;
+          break;
+        }
       }
-      iter = iter->GetNext();
+      iter = next;
     }
   } else {
     cerr << "Not Found";

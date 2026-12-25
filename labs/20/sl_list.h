@@ -21,10 +21,8 @@ class SLList {
  public:
   SLList();
   ~SLList();
-  void InsertHead(int new_contents);
-  void InsertTail(int new_contents);
-  void RemoveHead();
-  void RemoveTail();
+  void Insert(int new_contents);
+  bool RemoveFirstOccurence(int remove);
   int GetHead() const;
   int GetTail() const;
   void Clear();
@@ -32,6 +30,11 @@ class SLList {
   string ToString() const;
 
  private:
+  void InsertHead(int new_contents);
+  void InsertTail(int new_contents);
+  void RemoveHead();
+  void RemoveTail();
+
   SLNode* head_;
   SLNode* tail_;
   unsigned int size_;
