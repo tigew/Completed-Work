@@ -14,9 +14,10 @@ class BSTNodeT {
   void SetRight(BSTNodeT<T>* right);
   void IncremenCount();
   void DecrementCount();
+  unsigned int GetCount() const;
   T GetContents();
-  BSTNodeT<T>* GetLeft();
-  BSTNodeT<T>* GetRight();
+  BSTNodeT<T>*& GetLeft();
+  BSTNodeT<T>*& GetRight();
   BSTNodeT<T>* GetLeft() const;
   BSTNodeT<T>* GetRight() const;
 
@@ -75,17 +76,22 @@ void BSTNodeT<T>::DecrementCount() {
 }
 
 template<typename T>
+unsigned int BSTNodeT<T>::GetCount() const {
+  return total_added_;
+}
+
+template<typename T>
 T BSTNodeT<T>::GetContents() {
   return contents_;
 }
 
 template<typename T>
-BSTNodeT<T>* BSTNodeT<T>::GetLeft() {
+BSTNodeT<T>*& BSTNodeT<T>::GetLeft() {
   return left_;
 }
 
 template<typename T>
-BSTNodeT<T>* BSTNodeT<T>::GetRight() {
+BSTNodeT<T>*& BSTNodeT<T>::GetRight() {
   return right_;
 }
 

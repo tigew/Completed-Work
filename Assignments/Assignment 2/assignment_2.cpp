@@ -4,17 +4,16 @@
  * Description : Replicates functions of UNIX cat
  */
 
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <string>
-#include <sstream>
 using std::cout;
 using std::cin;
 using std::ifstream;
 using std::endl;
 using std::string;
 using std::istream;
-using std::stringstream;
 
 /**
  * Everything you type as input gets ouputted as soon as you hit the <enter> key
@@ -37,37 +36,29 @@ int main(int argc, char* argv[]) {
 void newCat(istream &input) {
   string string_cout;
 
-  while (!cin.eof()) {
-    getline(input, string_cout);
+  while (getline(input, string_cout)) {
     cout << string_cout << endl;
   }
 }
 
 void newCat(int argc, char* argv[]) {
   string string_cout;
-  string compare_string;
-  stringstream ss;
 
+  // First pass: make sure every file exists before printing anything
   for (int i = 1; i < argc; ++i) {
-    ss << argv[i];
-    ss >> compare_string;
-    ifstream fin(compare_string);
+    ifstream fin(argv[i]);
 
     if (fin.fail()) {
       exit(1);
     }
-    ss.clear();
   }
 
+  // Second pass: print the contents of each file
   for (int i = 1; i < argc; ++i) {
-    ss << argv[i];
-    ss >> compare_string;
-    ifstream fin(compare_string);
+    ifstream fin(argv[i]);
 
-    while (!fin.eof()) {
-      getline(fin, string_cout);
+    while (getline(fin, string_cout)) {
       cout << string_cout << endl;
     }
-    ss.clear();
   }
 }

@@ -88,8 +88,8 @@ void TodoUI::menu() {
           cout << "No items to view." << endl;
           break;
         }
-        for (int i = 0; i < todo_list_->GetSize(); i++) {
-          cout << todo_list_->GetItem(i);
+        for (int i = 1; i <= todo_list_->GetSize(); i++) {
+          cout << *todo_list_->GetItem(i);
         }
       break;
 
@@ -101,7 +101,7 @@ void TodoUI::menu() {
         cout << "Enter what item 1 - " << todo_list_->GetSize()
              << " that you would like to view." << endl;
         choice = sc.readInt(1, todo_list_->GetSize());
-        cout << todo_list_->GetItem(choice);
+        cout << *todo_list_->GetItem(choice);
       break;
 
       case 6:
@@ -110,8 +110,8 @@ void TodoUI::menu() {
         if (!are_you_sure) {
           break;
         }
-        for (int i = 1; i < todo_list_->GetSize(); i++) {
-          todo_list_->DeleteItem(i);
+        while (todo_list_->GetSize() > 0) {
+          todo_list_->DeleteItem(1);
         }
       break;
 

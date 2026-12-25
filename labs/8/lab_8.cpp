@@ -1,6 +1,6 @@
 /*
  * Name        : lab_8.cpp
- * Author      : FILL IN
+ * Author      : Travis Peebles
  * Description : Working with Command Line Arguments
  */
 #include <fstream>
@@ -68,7 +68,7 @@ void ProcessArguments(int argc, char *argv[]) {
 
     try {
       ss >> test_int;
-    } catch(ios_base::failure f) {
+    } catch(const ios_base::failure& f) {
     }
 
     switch (test_int) {

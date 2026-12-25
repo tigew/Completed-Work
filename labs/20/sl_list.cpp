@@ -18,6 +18,55 @@ SLList::~SLList() {
   Clear();
 }
 
+void SLList::Insert(int new_contents) {
+  if (head_ == NULL) {
+    InsertHead(new_contents);
+  } else if (new_contents < head_->contents()) {
+    InsertHead(new_contents);
+  } else if (new_contents >= tail_->contents()) {
+    InsertTail(new_contents);
+  } else {
+    SLNode* iter = head_;
+    while (iter->next_node() != NULL &&
+           iter->next_node()->contents() <= new_contents) {
+      iter = iter->next_node();
+    }
+    SLNode* node = new SLNode(new_contents);
+    node->set_next_node(iter->next_node());
+    iter->set_next_node(node);
+    size_++;
+  }
+}
+
+bool SLList::RemoveFirstOccurence(int remove) {
+  if (head_ == NULL) {
+    return false;
+  }
+  SLNode* previous = NULL;
+  SLNode* iter = head_;
+  while (iter != NULL && iter->contents() != remove) {
+    previous = iter;
+    iter = iter->next_node();
+  }
+  if (iter == NULL) {
+    return false;
+  }
+  if (previous == NULL) {
+    head_ = iter->next_node();
+    if (head_ == NULL) {
+      tail_ = NULL;
+    }
+  } else {
+    previous->set_next_node(iter->next_node());
+    if (iter == tail_) {
+      tail_ = previous;
+    }
+  }
+  delete iter;
+  size_--;
+  return true;
+}
+
 void SLList::InsertHead(int new_contents) {
   SLNode* node = new SLNode(new_contents);
 
